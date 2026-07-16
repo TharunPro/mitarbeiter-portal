@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mitarbeiterportal</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>Mitarbeiterportal</h1>
+      </header>
+      <section id="loginScreen" class="card">
+        <h2>Login</h2>
+        <form id="loginForm">
+          <label for="username">Benutzername:</label>
+          <input type="text" id="username" name="username" required />
+
+          <label for="password">Passwort:</label>
+          <input type="password" id="password" name="password" required />
+        </form>
+
+        <a
+          href="#"
+          onclick="
+            alert('🔑 Passwort wurde zu deiner Email gesendet.');
+            return false;
+          "
+          >Passwort vergessen?</a
+        >
+        <div class="button-row">
+          <button type="button" onclick="checkLogin()">Einloggen</button>
+        </div>
+      </section>
+
+      <section id="employeeScreen" class="card hidden">
+        <div class="top-row">
+          <h2>Mitarbeiter-Dashboard</h2>
+          <button class="secondary" onclick="logout()">Abmelden</button>
+          <button class="danger" onclick="resetProgress()">Zurücksetzen</button>
+        </div>
+
+        <h3>Meine Urlaubsinformationen</h3>
+        <div class="info-box">
+          <p>
+            <strong>Verfügbare Urlaubstage:</strong>
+            <span id="availableDays">30</span>
+          </p>
+          <p>
+            <strong>Ausstehende Anfragen:</strong>
+            <span id="pendingCount">0</span>
+            <span class="badge badge-pending">In Bearbeitung</span>
+          </p>
+          <p>
+            <strong>Genehmigte Anträge:</strong>
+            <span id="approvedCount">0</span>
+            <span class="badge badge-approved">Bestätigt</span>
+          </p>
+        </div>
+
+        <h3>Schnellzugriff</h3>
+        <div class="button-row">
+          <button onclick="showLeaveForm()">Urlaub beantragen</button>
+          <button class="info" onclick="showLeaveStatus()">
+            Meine Urlaubsanträge
+          </button>
+          <button
+            class="secondary"
+            onclick="alert('Diese Funktion ist noch nicht verfügbar.')"
+          >
+            Meine Gehaltsabrechnungen
+          </button>
+        </div>
+
+        <div id="leaveSection" class="hidden">
+          <h3>Urlaubsbeantragung</h3>
+          <div id="employeeLeaveStatus" class="status-box">
+            Noch kein Urlaubsantrag eingereicht.
+          </div>
+          <div id="leaveFormSection" class="hidden">
+            <h3>Neuen Urlaubsantrag erstellen</h3>
+            <form id="leaveForm">
+              <label>Urlaubsart</label>
+              <div class="radio-group">
+                <label
+                  ><input
+                    type="radio"
+                    name="leaveType"
+                    value="Vacation"
+                    required
+                  />
+                  Urlaub</label
+                >
+                <label
+                  ><input type="radio" name="leaveType" value="Sick Leave" />
+                  Krankheitsurlaub</label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="leaveType"
+                    value="Personal Leave"
+                  />
+                  Persönlicher Urlaub</label
+                >
+              </div>
+
+              <label for="startDate">Startdatum</label>
+              <input type="date" id="startDate" required />
+
+              <label for="endDate">Enddatum</label>
+              <input type="date" id="endDate" required />
+
+              <div class="button-row">
+                <button
+                  type="button"
+                  class="secondary"
+                  onclick="hideLeaveForm()"
+                >
+                  Abbrechen
+                </button>
+                <button type="submit">Antrag senden</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section id="managerScreen" class="card hidden">
+        <div class="top-row">
+          <h2>Manager-Dashboard</h2>
+          <button class="secondary" onclick="logout()">Abmelden</button>
+        </div>
+
+        <h3>Urlaubsanträge</h3>
+        <div id="managerRequestBox" class="status-box">
+          Keine Urlaubsanträge vorhanden.
+        </div>
+        <div class="button-row manager-actions-row">
+          <button onclick="processSelectedRequests('Approved')">
+            Genehmigen
+          </button>
+          <button class="danger" onclick="processSelectedRequests('Rejected')">
+            Ablehnen
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
